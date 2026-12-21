@@ -21,11 +21,6 @@ struct StickerItem: Identifiable, Sendable {
 }
 
 struct Bench: View {
-  static let genres = [
-    "Sci-Fi", "Fantasy", "Action", "Animation", "Comedy", "Crime", "Documentary", "Drama", "Horror",
-    "Mystery", "Romance", "Thriller",
-  ]
-
   @State private var stickers: [StickerItem]
   @State private var mode: PreviewMode
   @State private var tab: ControlTab = .foil
@@ -35,14 +30,14 @@ struct Bench: View {
   @State private var controlsOpen = false
   @State private var importing = false
   @State private var entering = false
-  @State private var title = "🪩"
+  @State private var title = "✨"
   @State private var failed = false
   @State private var work: Task<Void, Never>?
   @Namespace private var fabNamespace
   @Environment(\.scenePhase) var phase
   @Environment(\.accessibilityReduceMotion) var reduced
 
-  init(initialArtwork: Artwork? = nil, label: String = "Sci-Fi", lift: Double = 0) {
+  init(initialArtwork: Artwork? = nil, label: String = "Disco", lift: Double = 0) {
     _mode = State(initialValue: .peel)
     if let initialArtwork {
       let placement = Placement(
@@ -59,9 +54,8 @@ struct Bench: View {
   #if DEBUG
     // Populate the first canvas frame even when asynchronous tasks are paused.
     static let previewArtwork: Artwork? = {
-      guard let icon = GenreArtwork(name: "Sci-Fi").render(), let foil = UIImage(named: "Foil")?.cgImage else {
-        return nil
-      }
+      guard let icon = TextArtwork("🪩", label: "Disco").render(), let foil = UIImage(named: "Foil")?.cgImage
+      else { return nil }
       return Artwork.prepare(icon, foil: foil)
     }()
     static let emojiArtwork: Artwork? = {
@@ -78,9 +72,9 @@ struct Bench: View {
       return
     }
     let starters: [(any ArtworkSource, CGSize, Double)] = [
-      (GenreArtwork(name: "Sci-Fi"), CGSize(width: -0.45, height: -0.46), -8),
+      (TextArtwork("🪩", label: "Disco"), CGSize(width: -0.45, height: -0.46), -8),
       (TextArtwork("🦋", label: "Butterfly"), CGSize(width: 0.46, height: -0.02), 7),
-      (GenreArtwork(name: "Action"), CGSize(width: -0.32, height: 0.48), -5),
+      (TextArtwork("⚡️", label: "Bolt"), CGSize(width: -0.32, height: 0.48), -5),
     ]
     work = Task {
       var loaded: [StickerItem] = []
@@ -132,48 +126,63 @@ struct Bench: View {
 
   var body: some View {
     let active = phase == .active && !reduced && finish.motion
-    GeometryReader { geo in
-      let side = min(230, max(165, min(geo.size.width, geo.size.height) * 0.46))
-      ZStack {
-        Color(white: 0.96).ignoresSafeArea()
+    NavigationStack {
+      GeometryReader { geo in
+        let side = min(230, max(165, min(geo.size.width, geo.size.height) * 0.46))
+        ZStack {
+          Color(white: 0.96).ignoresSafeArea()
 
-        if stickers.isEmpty {
-          ProgressView()
-        } else {
-          ZStack {
-            ForEach($stickers) { $item in
-              Sticker(
-                art: item.art, finish: finish, motion: motion, manual: manual,
-                peelMode: mode == .peel, boardSize: geo.size, side: side,
-                rotation: item.rotation, coordinateSpace: .named("board"),
-                onFocus: { bringToFront(item.id) },
-                placement: $item.placement
-              )
-              .accessibilityLabel(item.label + " sticker")
+          if stickers.isEmpty {
+            ProgressView()
+          } else {
+            ZStack {
+              ForEach($stickers) { $item in
+                Sticker(
+                  art: item.art, finish: finish, motion: motion, manual: manual,
+                  peelMode: mode == .peel, boardSize: geo.size, side: side,
+                  rotation: item.rotation, coordinateSpace: .named("board"),
+                  onFocus: { bringToFront(item.id) },
+                  placement: $item.placement
+                )
+                .accessibilityLabel(item.label + " sticker")
+              }
             }
+            .frame(width: geo.size.width, height: geo.size.height)
+            .coordinateSpace(name: "board")
           }
-          .frame(width: geo.size.width, height: geo.size.height)
-          .coordinateSpace(name: "board")
-        }
 
-        if let detachedIndex = stickers.lastIndex(where: { $0.placement.detached }), !controlsOpen {
-          Button("Stick here") {
-            withAnimation(reduced ? nil : .easeInOut(duration: 0.25)) {
-              stickers[detachedIndex].placement.release(moving: true)
+          if let detachedIndex = stickers.lastIndex(where: { $0.placement.detached }), !controlsOpen {
+            Button("Stick here") {
+              withAnimation(reduced ? nil : .easeInOut(duration: 0.25)) {
+                stickers[detachedIndex].placement.release(moving: true)
+              }
             }
+            .font(.subheadline.weight(.medium))
+            .padding(.horizontal, 16)
+            .padding(.vertical, 10)
+            .background(.regularMaterial, in: Capsule())
+            .shadow(color: .black.opacity(0.08), radius: 10, y: 4)
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)
+            .padding(.bottom, 26)
           }
-          .font(.subheadline.weight(.medium))
-          .padding(.horizontal, 16)
-          .padding(.vertical, 10)
-          .background(.regularMaterial, in: Capsule())
-          .shadow(color: .black.opacity(0.08), radius: 10, y: 4)
-          .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)
-          .padding(.bottom, 26)
-        }
 
-        fabOverlay(in: geo.size)
-          .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomTrailing)
-          .padding(20)
+          fabOverlay(in: geo.size)
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomTrailing)
+            .padding(20)
+        }
+      }
+      .navigationTitle("StickerLab")
+      .navigationBarTitleDisplayMode(.inline)
+      .toolbar {
+        ToolbarItem(placement: .topBarTrailing) {
+          Menu {
+            Button("Text or emoji", systemImage: "textformat") { entering = true }
+            Button("Image or SVG", systemImage: "folder") { importing = true }
+          } label: {
+            Image(systemName: "plus")
+          }
+          .accessibilityLabel("Add sticker")
+        }
       }
     }
     .preferredColorScheme(.light)
@@ -211,26 +220,6 @@ struct Bench: View {
             }
           }
           .pickerStyle(.segmented)
-
-          Menu {
-            Button("Text or emoji", systemImage: "textformat") { entering = true }
-            Button("Image or SVG", systemImage: "folder") { importing = true }
-            Divider()
-            Button("🦋 Butterfly") { addSticker(TextArtwork("🦋", label: "Butterfly")) }
-            ForEach(Self.genres, id: \.self) { genre in
-              Button {
-                addSticker(GenreArtwork(name: genre))
-              } label: {
-                Label(genre, image: "Genres/" + genre)
-              }
-            }
-          } label: {
-            Image(systemName: "plus")
-              .font(.body.weight(.semibold))
-              .frame(width: 34, height: 34)
-              .background(Color.black.opacity(0.06), in: Circle())
-          }
-          .accessibilityLabel("Add sticker")
 
           Button {
             withAnimation(toggleAnimation) { controlsOpen = false }

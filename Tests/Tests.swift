@@ -60,7 +60,6 @@ import UIKit
 }
 
 @Test @MainActor func samples() async throws {
-  for name in Bench.genres { #expect(GenreArtwork(name: name).render() != nil) }
   let url = FileManager.default.temporaryDirectory.appendingPathComponent("sample.svg")
   try
     "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45'/></svg>"

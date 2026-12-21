@@ -51,21 +51,6 @@ extension FileArtworkSource {
   }
 }
 
-struct GenreArtwork: ViewArtworkSource {
-  let name: String
-  var label: String { name }
-
-  @MainActor var content: some View {
-    Image("Genres/" + name)
-      .resizable()
-      .scaledToFit()
-      .foregroundStyle(
-        LinearGradient(
-          colors: [.cyan, .blue, .indigo],
-          startPoint: .topLeading, endPoint: .bottomTrailing))
-  }
-}
-
 struct TextArtwork: ViewArtworkSource {
   let text: String
   let label: String
