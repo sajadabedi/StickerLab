@@ -21,19 +21,21 @@ struct StickerItem: Identifiable, Sendable {
 }
 
 struct Bench: View {
+  private static let peekingDetent: PresentationDetent = .height(78)
+
   @State private var stickers: [StickerItem]
   @State private var mode: PreviewMode
   @State private var tab: ControlTab = .foil
   @State private var finish = Finish()
   @State private var manual = SIMD2<Double>.zero
   @State private var motion = Motion()
-  @State private var controlsOpen = false
+  @State private var sheetDetent: PresentationDetent = Bench.peekingDetent
   @State private var importing = false
   @State private var entering = false
   @State private var title = "✨"
   @State private var failed = false
+  @State private var export = ""
   @State private var work: Task<Void, Never>?
-  @Namespace private var fabNamespace
   @Environment(\.scenePhase) var phase
   @Environment(\.accessibilityReduceMotion) var reduced
 
@@ -151,7 +153,9 @@ struct Bench: View {
             .coordinateSpace(name: "board")
           }
 
-          if let detachedIndex = stickers.lastIndex(where: { $0.placement.detached }), !controlsOpen {
+          if let detachedIndex = stickers.lastIndex(where: { $0.placement.detached }),
+            sheetDetent == Self.peekingDetent
+          {
             Button("Stick here") {
               withAnimation(reduced ? nil : .easeInOut(duration: 0.25)) {
                 stickers[detachedIndex].placement.release(moving: true)
@@ -163,12 +167,8 @@ struct Bench: View {
             .background(.regularMaterial, in: Capsule())
             .shadow(color: .black.opacity(0.08), radius: 10, y: 4)
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)
-            .padding(.bottom, 26)
+            .padding(.bottom, 96)
           }
-
-          fabOverlay(in: geo.size)
-            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomTrailing)
-            .padding(20)
         }
       }
       .navigationTitle("StickerLab")
@@ -181,15 +181,69 @@ struct Bench: View {
           } label: {
             Image(systemName: "plus")
           }
+          .buttonStyle(.glassProminent)
+          .tint(.blue)
           .accessibilityLabel("Add sticker")
         }
       }
     }
     .preferredColorScheme(.light)
-    .tint(.primary)
     .onAppear { if stickers.isEmpty { loadDefaults() } }
     .onChange(of: active, initial: true) { _, on in motion.start(on) }
     .onDisappear { motion.start(false) }
+    .sheet(isPresented: .constant(true)) {
+      controlsSheet
+        .presentationDetents([Self.peekingDetent, .medium], selection: $sheetDetent)
+        .presentationBackgroundInteraction(.enabled)
+        .presentationDragIndicator(.visible)
+        .interactiveDismissDisabled()
+    }
+  }
+
+  private var controlsSheet: some View {
+    VStack(spacing: 14) {
+      HStack(spacing: 10) {
+        Picker("Mode", selection: $mode) {
+          ForEach(PreviewMode.allCases) { mode in
+            Text(mode.rawValue).tag(mode)
+          }
+        }
+        .pickerStyle(.segmented)
+
+        Menu {
+          Button("Reset controls", systemImage: "arrow.counterclockwise") {
+            finish = Finish()
+            manual = .zero
+          }
+          Button("Reset stickers", systemImage: "sparkles.rectangle.stack") {
+            loadDefaults()
+          }
+          Divider()
+          ForEach(Snapshot.defaultFormats, id: \.title) { format in
+            Button("Copy " + format.title) {
+              export = Snapshot(finish: finish, previewOnlyRollPitch: [manual.x, manual.y]).export(
+                using: format)
+              UIPasteboard.general.string = export
+            }
+          }
+        } label: {
+          Image(systemName: "ellipsis.circle")
+            .font(.title3)
+            .frame(width: 36, height: 36)
+        }
+        .accessibilityLabel("Reset or export")
+      }
+      .padding(.top, 20)
+
+      Controls(
+        f: $finish,
+        manual: $manual,
+        tab: $tab,
+        available: motion.available && !reduced
+      )
+    }
+    .padding(.horizontal, 20)
+    .padding(.bottom, 12)
     .alert("Text or emoji", isPresented: $entering) {
       TextField("Sticker", text: $title)
       Button("Cancel", role: .cancel) {}
@@ -204,66 +258,9 @@ struct Bench: View {
     } message: {
       Text("Choose an image with visible content or try a simpler SVG.")
     }
-  }
-
-  @ViewBuilder
-  private func fabOverlay(in size: CGSize) -> some View {
-    let toggleAnimation: Animation? =
-      reduced ? nil : .spring(response: 0.36, dampingFraction: 0.84)
-
-    if controlsOpen {
-      VStack(spacing: 12) {
-        HStack(spacing: 10) {
-          Picker("Mode", selection: $mode) {
-            ForEach(PreviewMode.allCases) { mode in
-              Text(mode.rawValue).tag(mode)
-            }
-          }
-          .pickerStyle(.segmented)
-
-          Button {
-            withAnimation(toggleAnimation) { controlsOpen = false }
-          } label: {
-            Image(systemName: "xmark")
-              .font(.body.weight(.semibold))
-              .frame(width: 34, height: 34)
-              .background(Color.black.opacity(0.06), in: Circle())
-          }
-          .accessibilityLabel("Close controls")
-        }
-
-        Divider()
-
-        Controls(
-          f: $finish,
-          manual: $manual,
-          tab: $tab,
-          available: motion.available && !reduced,
-          onResetBoard: { loadDefaults() }
-        )
-      }
-      .padding(16)
-      .frame(width: min(size.width - 32, 360), height: min(size.height * 0.56, 420))
-      .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 28, style: .continuous))
-      .overlay(
-        RoundedRectangle(cornerRadius: 28, style: .continuous)
-          .strokeBorder(Color.black.opacity(0.06), lineWidth: 1)
-      )
-      .shadow(color: .black.opacity(0.14), radius: 22, y: 10)
-      .matchedGeometryEffect(id: "fabContainer", in: fabNamespace)
-    } else {
-      Button {
-        withAnimation(toggleAnimation) { controlsOpen = true }
-      } label: {
-        Image(systemName: "slider.horizontal.3")
-          .font(.title3.weight(.semibold))
-          .frame(width: 56, height: 56)
-          .background(.regularMaterial, in: Circle())
-          .overlay(Circle().strokeBorder(Color.black.opacity(0.06), lineWidth: 1))
-          .shadow(color: .black.opacity(0.12), radius: 14, y: 6)
-      }
-      .accessibilityLabel("Open sticker controls")
-      .matchedGeometryEffect(id: "fabContainer", in: fabNamespace)
+    .sheet(isPresented: Binding(get: { !export.isEmpty }, set: { if !$0 { export = "" } })) {
+      ScrollView { Text(export).font(.caption.monospaced()).textSelection(.enabled).padding() }
+        .presentationDragIndicator(.visible)
     }
   }
 }

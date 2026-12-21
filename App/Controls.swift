@@ -64,40 +64,14 @@ struct Controls: View {
   @Binding var manual: SIMD2<Double>
   @Binding var tab: ControlTab
   let available: Bool
-  var onResetBoard: (() -> Void)? = nil
-  var exportFormats: [any SnapshotExportFormat] = Snapshot.defaultFormats
-  @State private var export = ""
   var body: some View {
-    VStack(spacing: 10) {
-      HStack(spacing: 8) {
-        Picker("Controls", selection: $tab) {
-          ForEach(ControlTab.allCases) { tab in
-            Text(tab.rawValue).tag(tab)
-          }
-        }.pickerStyle(.segmented)
-        Menu {
-          Button("Reset controls", systemImage: "arrow.counterclockwise") {
-            f = Finish()
-            manual = .zero
-          }
-          if let onResetBoard {
-            Button("Reset stickers", systemImage: "sparkles.rectangle.stack") {
-              onResetBoard()
-            }
-          }
-          Divider()
-          ForEach(exportFormats, id: \.title) { format in
-            Button("Copy " + format.title) {
-              export = Snapshot(finish: f, previewOnlyRollPitch: [manual.x, manual.y]).export(
-                using: format)
-              UIPasteboard.general.string = export
-            }
-          }
-        } label: {
-          Image(systemName: "ellipsis.circle").font(.title3).frame(width: 34, height: 34)
+    VStack(spacing: 12) {
+      Picker("Controls", selection: $tab) {
+        ForEach(ControlTab.allCases) { tab in
+          Text(tab.rawValue).tag(tab)
         }
-        .accessibilityLabel("Reset or export")
-      }
+      }.pickerStyle(.segmented)
+
       ScrollView {
         VStack(spacing: 10) {
           switch tab {
@@ -121,10 +95,6 @@ struct Controls: View {
           }
         }.padding(.horizontal, 2)
       }.id(tab).clipped()
-    }
-    .sheet(isPresented: Binding(get: { !export.isEmpty }, set: { if !$0 { export = "" } })) {
-      ScrollView { Text(export).font(.caption.monospaced()).textSelection(.enabled).padding() }
-        .presentationDragIndicator(.visible)
     }
   }
   func slider(
