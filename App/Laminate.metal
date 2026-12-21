@@ -55,3 +55,69 @@ float cut(texture2d<half> sheet,float2 p,float width,float aa) {
     }
     return half4(half3(saturate(colour)*front),half(front));
 }
+
+float hash21(float2 p) {
+    p = fract(p * float2(123.34, 456.21));
+    p += dot(p, p + 45.32);
+    return fract(p.x * p.y);
+}
+
+float valueNoise(float2 p) {
+    float2 i = floor(p);
+    float2 f = fract(p);
+    f = f * f * (3.0 - 2.0 * f);
+    float a = hash21(i);
+    float b = hash21(i + float2(1.0, 0.0));
+    float c = hash21(i + float2(0.0, 1.0));
+    float d = hash21(i + float2(1.0, 1.0));
+    return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
+}
+
+float fbm(float2 p) {
+    float v = 0.0;
+    float amp = 0.5;
+    for (int i = 0; i < 4; i++) {
+        v += amp * valueNoise(p);
+        p = p * 2.03 + float2(17.1, 31.7);
+        amp *= 0.5;
+    }
+    return v;
+}
+
+[[stitchable]] half4 residue(float2 pos, half4 input, float side, texture2d<half> sheet,
+                             float2 tilt, float4 params, float4 dirSeed) {
+    float2 p = pos / side;
+    float width = params.x;
+    float d = distanceAt(sheet, p);
+    float footprint = smoothstep(-2.0, 6.0, (width - 4.0) - d);
+    if (footprint <= 0.001) { return half4(0); }
+
+    float2 pull = normalize(dirSeed.xy + float2(0.0001, 0.0));
+    float2 perp = float2(-pull.y, pull.x);
+    float seed = dirSeed.z;
+
+    float edgeBand = smoothstep(width - 34.0, width - 8.0, d) * footprint;
+    float2 stretched = float2(dot(p - 0.5, pull) * 4.2, dot(p - 0.5, perp) * 8.4);
+    float blotch = fbm(stretched + float2(seed * 7.3, seed * 13.1));
+    float fine = fbm(p * 26.0 + float2(seed * 19.7, seed * 5.3));
+
+    float field = blotch * 0.74 + fine * 0.22 + edgeBand * 0.24;
+    float glueMask = smoothstep(0.45, 0.70, field) * footprint;
+    float paperMask = smoothstep(0.67, 0.76, field) * footprint;
+    float paperRim = smoothstep(0.60, 0.67, field) * (1.0 - paperMask) * footprint;
+
+    float sheen = pow(max(0.0, dot(normalize(float2(fine - 0.5, blotch - 0.5) + 0.001),
+                                   normalize(tilt + float2(0.25, 0.35)))), 3.0) * 0.14;
+    float3 glueCol = float3(0.83, 0.825, 0.81) + sheen;
+    float glueAlpha = glueMask * (0.28 + 0.20 * fine);
+
+    float3 paperCol = float3(0.985, 0.982, 0.976);
+    float paperAlpha = paperMask * 0.82;
+    float rimAlpha = paperRim * 0.26;
+
+    float alpha = saturate(glueAlpha + rimAlpha + paperAlpha * (1.0 - glueAlpha * 0.3));
+    float3 col = mix(glueCol, float3(0.76, 0.755, 0.74), saturate(rimAlpha / max(0.001, alpha)));
+    col = mix(col, paperCol, paperMask * 0.9);
+
+    return half4(half3(saturate(col) * alpha), half(alpha));
+}

@@ -1,5 +1,6 @@
 import SwiftUI
 import UniformTypeIdentifiers
+import simd
 
 @main struct Lab: App {
   var body: some Scene { WindowGroup { Bench() } }
@@ -25,6 +26,7 @@ struct Bench: View {
   private static let peekingDetent: PresentationDetent = .height(80)
 
   @State private var stickers: [StickerItem]
+  @State private var residues: [ResidueMark] = []
   @State private var topZIndex: Double = 3
   @State private var mode: PreviewMode
   @State private var tab: ControlTab = .foil
@@ -94,7 +96,15 @@ struct Bench: View {
       }
       guard !Task.isCancelled else { return }
       topZIndex = Double(loaded.count)
+      residues = []
       stickers = loaded
+    }
+  }
+
+  private func recordResidue(_ mark: ResidueMark) {
+    residues.append(mark)
+    if residues.count > 12 {
+      residues.removeFirst(residues.count - 12)
     }
   }
 
@@ -143,13 +153,37 @@ struct Bench: View {
           if stickers.isEmpty {
             ProgressView()
           } else {
+            let boardTilt = simd_clamp(
+              motion.tilt * finish.sensitivity + manual, SIMD2(repeating: -1), SIMD2(repeating: 1))
             ZStack {
+              ForEach(residues) { mark in
+                let room = Sticker<Motion>.travel(
+                  art: mark.art, border: mark.border, rotation: mark.rotation, size: geo.size,
+                  side: side)
+                let centre = CGPoint(x: geo.size.width / 2, y: geo.size.height / 2)
+                let pos = CGPoint(
+                  x: centre.x + mark.origin.width * room.width,
+                  y: centre.y + mark.origin.height * room.height)
+                ResidueSurface(
+                  side: side,
+                  atlas: Image(decorative: mark.art.atlas, scale: 1),
+                  border: mark.border,
+                  direction: mark.direction,
+                  seed: mark.seed,
+                  tilt: boardTilt
+                )
+                .rotationEffect(.degrees(mark.rotation))
+                .position(pos)
+                .allowsHitTesting(false)
+              }
+
               ForEach($stickers) { $item in
                 Sticker(
                   art: item.art, finish: finish, motion: motion, manual: manual,
                   peelMode: mode == .peel, boardSize: geo.size, side: side,
                   rotation: item.rotation, coordinateSpace: .named("board"),
                   onFocus: { bringToFront(item.id) },
+                  onLeaveResidue: { recordResidue($0) },
                   placement: $item.placement
                 )
                 .zIndex(item.zIndex)
@@ -164,9 +198,17 @@ struct Bench: View {
             sheetDetent == Self.peekingDetent
           {
             Button("Stick here") {
+              let item = stickers[detachedIndex]
+              let oldOrigin = item.placement.origin
+              let oldDirection = item.placement.direction
               withAnimation(reduced ? nil : .easeInOut(duration: 0.25)) {
                 stickers[detachedIndex].placement.release(moving: true)
               }
+              recordResidue(
+                ResidueMark(
+                  art: item.art, origin: oldOrigin, rotation: item.rotation,
+                  direction: oldDirection, border: finish.border,
+                  seed: Double.random(in: 1...99)))
             }
             .font(.subheadline.weight(.medium))
             .padding(.horizontal, 16)

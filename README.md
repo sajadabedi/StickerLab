@@ -14,7 +14,7 @@ An interactive holographic sticker playground built in Swift, SwiftUI and Metal.
 ## ✨ The experience
 
 - **Play straight away** with a few stickers already laid out on a clean light grey canvas.
-- **Peel and stick** from any corner. Let go halfway to spring back, or pull it loose to move and stick it anywhere.
+- **Peel and stick** from any corner. Let go halfway to spring back, or pull it loose to move it somewhere new, leaving a faint patch of glue and torn backing behind.
 - **Tilt for sheen** by dragging or moving your device to catch the holographic foil and sparkle.
 - **Add your own** from the toolbar `+` button using text, emoji, PNG or SVG.
 - **Peeking bottom sheet** stays tucked at the bottom like Maps. Drag it up to tune the foil, cut or motion, and pull it back down to get it out of the way.

@@ -114,6 +114,39 @@ struct PeelReveal: Shape {
   }
 }
 
+struct ResidueMark: Identifiable, Sendable {
+  let id = UUID()
+  let art: Artwork
+  let origin: CGSize
+  let rotation: Double
+  let direction: SIMD2<Double>
+  let border: Double
+  let seed: Double
+}
+
+struct ResidueSurface: View {
+  let side: CGFloat
+  let atlas: Image
+  let border: Double
+  let direction: SIMD2<Double>
+  let seed: Double
+  let tilt: SIMD2<Double>
+
+  var body: some View {
+    Rectangle()
+      .colorEffect(
+        ShaderLibrary.residue(
+          .float(side),
+          .image(atlas),
+          .float2(tilt.x, tilt.y),
+          .float4(border, 0, 0, 0),
+          .float4(direction.x, direction.y, seed, 0)
+        )
+      )
+      .frame(width: side, height: side)
+  }
+}
+
 struct Sticker<Tilt: TiltProviding>: View {
   let art: Artwork
   let finish: Finish
@@ -125,12 +158,13 @@ struct Sticker<Tilt: TiltProviding>: View {
   var rotation: Double = -9
   var coordinateSpace: CoordinateSpace = .named("board")
   var onFocus: () -> Void = {}
+  var onLeaveResidue: ((ResidueMark) -> Void)? = nil
   @Binding var placement: Placement
   @State private var drag = SIMD2<Double>.zero
   @State private var start: Placement?
-  @State private var outline: Path?
   @State private var releasePoint: CGPoint?
   @State private var moving = false
+  @State private var residueSeed = Double.random(in: 1...99)
   @Environment(\.accessibilityReduceMotion) var reduced
 
   var body: some View {
@@ -141,15 +175,15 @@ struct Sticker<Tilt: TiltProviding>: View {
     let home = point(placement.origin, centre, room)
     let current = point(placement.position, centre, room)
     ZStack {
-      if peelMode || placement.progress > 0 {
-        (outline ?? art.defaultOutline).applying(
-          CGAffineTransform(scaleX: side / 1024, y: side / 1024)
+      if placement.progress > 0 {
+        ResidueSurface(
+          side: side,
+          atlas: Image(decorative: art.atlas, scale: 1),
+          border: finish.border,
+          direction: placement.direction,
+          seed: residueSeed,
+          tilt: t
         )
-        .stroke(
-          Color.black.opacity(0.22),
-          style: StrokeStyle(lineWidth: 2.2, lineCap: .round, dash: [0.01, 7])
-        )
-        .frame(width: side, height: side)
         .clipShape(
           PeelReveal(
             direction: placement.direction,
@@ -202,9 +236,19 @@ struct Sticker<Tilt: TiltProviding>: View {
           }
         }.onEnded { _ in
           if start != nil {
+            let wasDetached = placement.detached
+            let oldOrigin = placement.origin
+            let oldDirection = placement.direction
             let spring = Animation.spring(duration: 0.46, bounce: 0.32)
             withAnimation(reduced || placement.detached ? nil : spring) {
               placement.release(moving: moving)
+            }
+            if wasDetached && !placement.detached {
+              onLeaveResidue?(
+                ResidueMark(
+                  art: art, origin: oldOrigin, rotation: rotation, direction: oldDirection,
+                  border: finish.border, seed: residueSeed))
+              residueSeed = Double.random(in: 1...99)
             }
           }
           moving = false
@@ -215,31 +259,27 @@ struct Sticker<Tilt: TiltProviding>: View {
       .position(current)
     }
     .frame(width: boardSize.width, height: boardSize.height)
-    .task(id: finish.border) {
-      let width = finish.border
-      guard width != Finish().border else {
-        outline = nil
-        return
-      }
-      let art = art
-      let result = await Task.detached { art.outline(border: width) }.value
-      if !Task.isCancelled { outline = result }
-    }
   }
 
   func point(_ unit: CGSize, _ centre: CGPoint, _ room: CGSize) -> CGPoint {
     CGPoint(x: centre.x + unit.width * room.width, y: centre.y + unit.height * room.height)
   }
 
-  func travel(_ size: CGSize, _ side: CGFloat) -> CGSize {
+  static func travel(art: Artwork, border: Double, rotation: Double, size: CGSize, side: CGFloat)
+    -> CGSize
+  {
     let rect = art.bounds.offsetBy(dx: -512, dy: -512).applying(
       CGAffineTransform(rotationAngle: rotation * .pi / 180))
-    let pad = finish.border + 6
+    let pad = border + 6
     let w = max(abs(rect.minX), abs(rect.maxX)) + pad
     let h = max(abs(rect.minY), abs(rect.maxY)) + pad
     return CGSize(
       width: max(0, size.width / 2 - side * w / 1024),
       height: max(0, size.height / 2 - side * h / 1024))
+  }
+
+  func travel(_ size: CGSize, _ side: CGFloat) -> CGSize {
+    Self.travel(art: art, border: finish.border, rotation: rotation, size: size, side: side)
   }
 }
 
