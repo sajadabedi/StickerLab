@@ -1,0 +1,34 @@
+name: StickerLab
+options:
+  deploymentTarget:
+    iOS: "26.0"
+settings:
+  SWIFT_VERSION: "6.0"
+  GENERATE_INFOPLIST_FILE: YES
+  TARGETED_DEVICE_FAMILY: "1,2"
+targets:
+  StickerLab:
+    type: application
+    platform: iOS
+    sources: [App]
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: local.sajjad.StickerLab
+      ASSETCATALOG_COMPILER_APPICON_NAME: ""
+      INFOPLIST_KEY_UILaunchScreen_Generation: YES
+      INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+      INFOPLIST_KEY_NSMotionUsageDescription: Tilt your device to move the reflections on the sticker.
+  LabTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [Tests]
+    dependencies:
+      - target: StickerLab
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: local.sajjad.StickerLab.Tests
+schemes:
+  StickerLab:
+    build:
+      targets:
+        StickerLab: all
+    test:
+      targets: [LabTests]

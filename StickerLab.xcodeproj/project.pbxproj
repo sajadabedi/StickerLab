@@ -1,0 +1,430 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		1DB9A0D67A00AC09F9ABFDD0 /* Controls.swift in Sources */ = {isa = PBXBuildFile; fileRef = 14018637C2958B67D0F8F039 /* Controls.swift */; };
+		250EEB8217513AD7D6CC4A45 /* Tests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AA972695427F37DB9736DC6 /* Tests.swift */; };
+		2DFADDF418A61ADBC750F0D4 /* SVG.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3825623351E891E132BCDD3B /* SVG.swift */; };
+		305219383E10B7D2520B20F4 /* Motion.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27515A7EC67E62819ACA1BAD /* Motion.swift */; };
+		848F3F295925B18BAADCCBAC /* Foil.png in Resources */ = {isa = PBXBuildFile; fileRef = 0041599FDA4DDA8A7A44F1AD /* Foil.png */; };
+		9400CE3056400FD7E593835F /* Lab.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB316DDE164DB73005E96CFC /* Lab.swift */; };
+		CEA8D462CA7902C5AE53EF98 /* Artwork.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC6147A84E6FE62AE011E083 /* Artwork.swift */; };
+		D5CB8282D33128393BE10DFC /* Genres.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 7575D9BD79BB3DB07368C01A /* Genres.xcassets */; };
+		D90620749658D7D7D25071C2 /* Sticker.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0592B89812C3B2839055D16 /* Sticker.swift */; };
+		E1BD17F7F237BF2CB5A7414F /* Laminate.metal in Sources */ = {isa = PBXBuildFile; fileRef = 4C5B0092B779E645B479B9DD /* Laminate.metal */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		19F7EE16EF3C00D97F99F9D1 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 2E2402CEA814FBFA6417AEFC /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 812189BFA43A42E0071018CC;
+			remoteInfo = StickerLab;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		0041599FDA4DDA8A7A44F1AD /* Foil.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Foil.png; sourceTree = "<group>"; };
+		07E1F21CD278639261B0AF2F /* LabTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = LabTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		14018637C2958B67D0F8F039 /* Controls.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Controls.swift; sourceTree = "<group>"; };
+		23317F9F69D6F24F6489F578 /* StickerLab.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = StickerLab.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		27515A7EC67E62819ACA1BAD /* Motion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Motion.swift; sourceTree = "<group>"; };
+		3825623351E891E132BCDD3B /* SVG.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SVG.swift; sourceTree = "<group>"; };
+		4C5B0092B779E645B479B9DD /* Laminate.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = Laminate.metal; sourceTree = "<group>"; };
+		7575D9BD79BB3DB07368C01A /* Genres.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Genres.xcassets; sourceTree = "<group>"; };
+		8AA972695427F37DB9736DC6 /* Tests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tests.swift; sourceTree = "<group>"; };
+		A0592B89812C3B2839055D16 /* Sticker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sticker.swift; sourceTree = "<group>"; };
+		CB316DDE164DB73005E96CFC /* Lab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Lab.swift; sourceTree = "<group>"; };
+		CC6147A84E6FE62AE011E083 /* Artwork.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Artwork.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		594A6AB9AC1C11055478291D /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				07E1F21CD278639261B0AF2F /* LabTests.xctest */,
+				23317F9F69D6F24F6489F578 /* StickerLab.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		6D758817F8679242F8495C7F /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				8AA972695427F37DB9736DC6 /* Tests.swift */,
+			);
+			path = Tests;
+			sourceTree = "<group>";
+		};
+		8D8808A23F77ABE2DD280BDC = {
+			isa = PBXGroup;
+			children = (
+				E77B67553EE2F80C9EC00118 /* App */,
+				6D758817F8679242F8495C7F /* Tests */,
+				594A6AB9AC1C11055478291D /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		E77B67553EE2F80C9EC00118 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				CC6147A84E6FE62AE011E083 /* Artwork.swift */,
+				14018637C2958B67D0F8F039 /* Controls.swift */,
+				0041599FDA4DDA8A7A44F1AD /* Foil.png */,
+				7575D9BD79BB3DB07368C01A /* Genres.xcassets */,
+				CB316DDE164DB73005E96CFC /* Lab.swift */,
+				4C5B0092B779E645B479B9DD /* Laminate.metal */,
+				27515A7EC67E62819ACA1BAD /* Motion.swift */,
+				A0592B89812C3B2839055D16 /* Sticker.swift */,
+				3825623351E891E132BCDD3B /* SVG.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		69EDA7EF41BFD8426463953C /* LabTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 4F934324EFB0AA5416F89E9F /* Build configuration list for PBXNativeTarget "LabTests" */;
+			buildPhases = (
+				4356ACFFA81B78158C986865 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				E65A5C2E16CCF9C23B3AB694 /* PBXTargetDependency */,
+			);
+			name = LabTests;
+			packageProductDependencies = (
+			);
+			productName = LabTests;
+			productReference = 07E1F21CD278639261B0AF2F /* LabTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		812189BFA43A42E0071018CC /* StickerLab */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C84B101F053DA4181BC2B103 /* Build configuration list for PBXNativeTarget "StickerLab" */;
+			buildPhases = (
+				D785BB1201793E540B47B91C /* Sources */,
+				2E9ACA2A41310C8725977EB3 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = StickerLab;
+			packageProductDependencies = (
+			);
+			productName = StickerLab;
+			productReference = 23317F9F69D6F24F6489F578 /* StickerLab.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		2E2402CEA814FBFA6417AEFC /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+				};
+			};
+			buildConfigurationList = 56104EB39D8FD1E9C719BAA8 /* Build configuration list for PBXProject "StickerLab" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 8D8808A23F77ABE2DD280BDC;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 594A6AB9AC1C11055478291D /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				812189BFA43A42E0071018CC /* StickerLab */,
+				69EDA7EF41BFD8426463953C /* LabTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		2E9ACA2A41310C8725977EB3 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				848F3F295925B18BAADCCBAC /* Foil.png in Resources */,
+				D5CB8282D33128393BE10DFC /* Genres.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		4356ACFFA81B78158C986865 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				250EEB8217513AD7D6CC4A45 /* Tests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D785BB1201793E540B47B91C /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CEA8D462CA7902C5AE53EF98 /* Artwork.swift in Sources */,
+				1DB9A0D67A00AC09F9ABFDD0 /* Controls.swift in Sources */,
+				9400CE3056400FD7E593835F /* Lab.swift in Sources */,
+				E1BD17F7F237BF2CB5A7414F /* Laminate.metal in Sources */,
+				305219383E10B7D2520B20F4 /* Motion.swift in Sources */,
+				2DFADDF418A61ADBC750F0D4 /* SVG.swift in Sources */,
+				D90620749658D7D7D25071C2 /* Sticker.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		E65A5C2E16CCF9C23B3AB694 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 812189BFA43A42E0071018CC /* StickerLab */;
+			targetProxy = 19F7EE16EF3C00D97F99F9D1 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		65E06E61128D8643C5838CB5 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = local.sajjad.StickerLab.Tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/StickerLab.app/StickerLab";
+			};
+			name = Debug;
+		};
+		6E0070ADF27BAAADB1D948B2 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = local.sajjad.StickerLab.Tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/StickerLab.app/StickerLab";
+			};
+			name = Release;
+		};
+		CD026505E98A23B5D69C4797 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		CF54608492B51C22819D4B49 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "";
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_KEY_NSMotionUsageDescription = "Tilt your device to move the reflections on the sticker.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = local.sajjad.StickerLab;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		D712C7D3711B717B063D90C0 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "";
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_KEY_NSMotionUsageDescription = "Tilt your device to move the reflections on the sticker.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = local.sajjad.StickerLab;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		FDE7BB65D9F54D198CB882C4 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		4F934324EFB0AA5416F89E9F /* Build configuration list for PBXNativeTarget "LabTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				65E06E61128D8643C5838CB5 /* Debug */,
+				6E0070ADF27BAAADB1D948B2 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		56104EB39D8FD1E9C719BAA8 /* Build configuration list for PBXProject "StickerLab" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CD026505E98A23B5D69C4797 /* Debug */,
+				FDE7BB65D9F54D198CB882C4 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		C84B101F053DA4181BC2B103 /* Build configuration list for PBXNativeTarget "StickerLab" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CF54608492B51C22819D4B49 /* Debug */,
+				D712C7D3711B717B063D90C0 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 2E2402CEA814FBFA6417AEFC /* Project object */;
+}

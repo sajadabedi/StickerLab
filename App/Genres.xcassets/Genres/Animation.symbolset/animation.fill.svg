@@ -1,0 +1,144 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="3300" height="2200" viewBox="0 0 3300 2200" fill="none">
+  <g id="Notes">
+    <path id="artboard" d="M3300 0H0V2200H3300V0Z" fill="white" style="fill:white;fill-opacity:1;" />
+    <path id="Vector" d="M263 292H3036" stroke-width="0.5" stroke="black" style="stroke:black;stroke-opacity:1;" />
+    <text id="Weight/Scale Variations" fill="black" style="fill:black;fill-opacity:1;white-space: pre" xml:space="preserve" font-family="Inter" font-size="13" font-weight="bold" letter-spacing="0em">
+      <tspan x="263" y="321.727">Weight/Scale Variations</tspan>
+    </text>
+    <text id="Ultralight" fill="black" style="fill:black;fill-opacity:1;white-space: pre" xml:space="preserve" font-family="Inter" font-size="13" letter-spacing="0em">
+      <tspan x="531.661" y="321.727">Ultralight</tspan>
+    </text>
+    <text id="Thin" fill="black" style="fill:black;fill-opacity:1;white-space: pre" xml:space="preserve" font-family="Inter" font-size="13" letter-spacing="0em">
+      <tspan x="843.066" y="321.727">Thin</tspan>
+    </text>
+    <text id="Light" fill="black" style="fill:black;fill-opacity:1;white-space: pre" xml:space="preserve" font-family="Inter" font-size="13" letter-spacing="0em">
+      <tspan x="1137.77" y="321.727">Light</tspan>
+    </text>
+    <text id="Regular" fill="black" style="fill:black;fill-opacity:1;white-space: pre" xml:space="preserve" font-family="Inter" font-size="13" letter-spacing="0em">
+      <tspan x="1426.58" y="321.727">Regular</tspan>
+    </text>
+    <text id="Medium" fill="black" style="fill:black;fill-opacity:1;white-space: pre" xml:space="preserve" font-family="Inter" font-size="13" letter-spacing="0em">
+      <tspan x="1721.99" y="321.727">Medium</tspan>
+    </text>
+    <text id="Semibold" fill="black" style="fill:black;fill-opacity:1;white-space: pre" xml:space="preserve" font-family="Inter" font-size="13" letter-spacing="0em">
+      <tspan x="2014.65" y="321.727">Semibold</tspan>
+    </text>
+    <text id="Bold" fill="black" style="fill:black;fill-opacity:1;white-space: pre" xml:space="preserve" font-family="Inter" font-size="13" letter-spacing="0em">
+      <tspan x="2326.29" y="321.727">Bold</tspan>
+    </text>
+    <text id="Heavy" fill="black" style="fill:black;fill-opacity:1;white-space: pre" xml:space="preserve" font-family="Inter" font-size="13" letter-spacing="0em">
+      <tspan x="2617.32" y="321.727">Heavy</tspan>
+    </text>
+    <text id="Black" fill="black" style="fill:black;fill-opacity:1;white-space: pre" xml:space="preserve" font-family="Inter" font-size="13" letter-spacing="0em">
+      <tspan x="2916.8" y="321.727">Black</tspan>
+    </text>
+    <path id="Vector_2" d="M263 1903H3036" stroke-width="0.5" stroke="black" style="stroke:black;stroke-opacity:1;" />
+    <g id="Group">
+      <path id="Vector_3" d="M272.248 1933.83C276.604 1933.83 280.139 1930.3 280.139 1925.95C280.139 1921.59 276.604 1918.07 272.248 1918.07C267.902 1918.07 264.367 1921.59 264.367 1925.95C264.367 1930.3 267.902 1933.83 272.248 1933.83ZM272.248 1932.35C268.713 1932.35 265.861 1929.48 265.861 1925.95C265.861 1922.41 268.713 1919.55 272.248 1919.55C275.783 1919.55 278.645 1922.41 278.645 1925.95C278.645 1929.48 275.783 1932.35 272.248 1932.35ZM272.971 1928.79V1923.1C272.971 1922.65 272.678 1922.35 272.229 1922.35C271.799 1922.35 271.506 1922.65 271.506 1923.1V1928.79C271.506 1929.23 271.799 1929.53 272.229 1929.53C272.678 1929.53 272.971 1929.23 272.971 1928.79ZM269.406 1926.67H275.09C275.529 1926.67 275.832 1926.38 275.832 1925.95C275.832 1925.51 275.529 1925.21 275.09 1925.21H269.406C268.957 1925.21 268.654 1925.51 268.654 1925.95C268.654 1926.38 268.957 1926.67 269.406 1926.67Z" fill="black" style="fill:black;fill-opacity:1;" />
+    </g>
+    <g id="Group_2">
+      <path id="Vector_4" d="M293.215 1935.91C298.713 1935.91 303.176 1931.45 303.176 1925.95C303.176 1920.45 298.713 1915.99 293.215 1915.99C287.717 1915.99 283.254 1920.45 283.254 1925.95C283.254 1931.45 287.717 1935.91 293.215 1935.91ZM293.215 1934.25C288.625 1934.25 284.914 1930.54 284.914 1925.95C284.914 1921.36 288.625 1917.65 293.215 1917.65C297.805 1917.65 301.516 1921.36 301.516 1925.95C301.516 1930.54 297.805 1934.25 293.215 1934.25ZM294.025 1929.63V1922.25C294.025 1921.75 293.684 1921.41 293.195 1921.41C292.717 1921.41 292.385 1921.75 292.385 1922.25V1929.63C292.385 1930.12 292.717 1930.46 293.195 1930.46C293.684 1930.46 294.025 1930.13 294.025 1929.63ZM289.514 1926.75H296.906C297.395 1926.75 297.736 1926.43 297.736 1925.95C297.736 1925.46 297.395 1925.12 296.906 1925.12H289.514C289.016 1925.12 288.684 1925.46 288.684 1925.95C288.684 1926.43 289.016 1926.75 289.514 1926.75Z" fill="black" style="fill:black;fill-opacity:1;" />
+    </g>
+    <g id="Group_3">
+      <path id="Vector_5" d="M319.895 1938.66C326.916 1938.66 332.619 1932.97 332.619 1925.95C332.619 1918.93 326.916 1913.22 319.895 1913.22C312.873 1913.22 307.18 1918.93 307.18 1925.95C307.18 1932.97 312.873 1938.66 319.895 1938.66ZM319.895 1936.85C313.869 1936.85 308.996 1931.97 308.996 1925.95C308.996 1919.92 313.869 1915.05 319.895 1915.05C325.92 1915.05 330.793 1919.92 330.793 1925.95C330.793 1931.97 325.92 1936.85 319.895 1936.85ZM320.783 1930.78V1921.09C320.783 1920.54 320.412 1920.16 319.875 1920.16C319.357 1920.16 318.986 1920.54 318.986 1921.09V1930.78C318.986 1931.32 319.357 1931.7 319.875 1931.7C320.412 1931.7 320.783 1931.33 320.783 1930.78ZM315.041 1926.83H324.738C325.275 1926.83 325.656 1926.47 325.656 1925.95C325.656 1925.4 325.285 1925.03 324.738 1925.03H315.041C314.494 1925.03 314.123 1925.4 314.123 1925.95C314.123 1926.47 314.494 1926.83 315.041 1926.83Z" fill="black" style="fill:black;fill-opacity:1;" />
+    </g>
+    <text id="Design Variations" fill="black" style="fill:black;fill-opacity:1;white-space: pre" xml:space="preserve" font-family="Inter" font-size="13" font-weight="bold" letter-spacing="0em">
+      <tspan x="263" y="1952.73">Design Variations</tspan>
+    </text>
+    <text id="Symbols are supported in up to nine weights and three scales." fill="black" style="fill:black;fill-opacity:1;white-space: pre" xml:space="preserve" font-family="Inter" font-size="13" letter-spacing="0em">
+      <tspan x="263" y="1970.73">Symbols are supported in up to nine weights and three scales.</tspan>
+    </text>
+    <text id="For optimal layout with text and other symbols, vertically align" fill="black" style="fill:black;fill-opacity:1;white-space: pre" xml:space="preserve" font-family="Inter" font-size="13" letter-spacing="0em">
+      <tspan x="263" y="1988.73">For optimal layout with text and other symbols, vertically align</tspan>
+    </text>
+    <text id="symbols with the adjacent text." fill="black" style="fill:black;fill-opacity:1;white-space: pre" xml:space="preserve" font-family="Inter" font-size="13" letter-spacing="0em">
+      <tspan x="263" y="2006.73">symbols with the adjacent text.</tspan>
+    </text>
+    <path id="Vector_6" d="M776 1919V1933" stroke-width="0.5" stroke="#00AEEF" style="stroke:#00AEEF;stroke:color(display-p3 0.0000 0.6824 0.9373);stroke-opacity:1;" />
+    <g id="Group_4">
+      <path id="Vector_7" d="M779.311 1933.16C779.828 1933.16 780.082 1932.96 780.268 1932.41L784.379 1920.91H784.428L788.549 1932.41C788.734 1932.96 788.988 1933.16 789.496 1933.16C790.014 1933.16 790.346 1932.84 790.346 1932.36C790.346 1932.19 790.316 1932.03 790.238 1931.83L785.658 1919.63C785.434 1919.04 785.033 1918.73 784.408 1918.73C783.803 1918.73 783.393 1919.03 783.178 1919.62L778.598 1931.84C778.52 1932.04 778.49 1932.2 778.49 1932.37C778.49 1932.85 778.803 1933.16 779.311 1933.16ZM781.352 1928.97H787.484C787.885 1928.97 788.217 1928.63 788.217 1928.23C788.217 1927.82 787.885 1927.5 787.484 1927.5H781.352C780.951 1927.5 780.619 1927.82 780.619 1928.23C780.619 1928.63 780.951 1928.97 781.352 1928.97Z" fill="black" style="fill:black;fill-opacity:1;" />
+    </g>
+    <path id="Vector_8" d="M792.836 1919V1933" stroke-width="0.5" stroke="#00AEEF" style="stroke:#00AEEF;stroke:color(display-p3 0.0000 0.6824 0.9373);stroke-opacity:1;" />
+    <text id="Margins" fill="black" style="fill:black;fill-opacity:1;white-space: pre" xml:space="preserve" font-family="Inter" font-size="13" font-weight="bold" letter-spacing="0em">
+      <tspan x="776" y="1952.73">Margins</tspan>
+    </text>
+    <text id="Leading and trailing margins on the left and right side of each symbol" fill="black" style="fill:black;fill-opacity:1;white-space: pre" xml:space="preserve" font-family="Inter" font-size="13" letter-spacing="0em">
+      <tspan x="776" y="1970.73">Leading and trailing margins on the left and right side of each symbol</tspan>
+    </text>
+    <text id="can be adjusted by modifying the x-location of the margin guidelines." fill="black" style="fill:black;fill-opacity:1;white-space: pre" xml:space="preserve" font-family="Inter" font-size="13" letter-spacing="0em">
+      <tspan x="776" y="1988.73">can be adjusted by modifying the x-location of the margin guidelines.</tspan>
+    </text>
+    <text id="Modifications are automatically applied proportionally to all" fill="black" style="fill:black;fill-opacity:1;white-space: pre" xml:space="preserve" font-family="Inter" font-size="13" letter-spacing="0em">
+      <tspan x="776" y="2006.73">Modifications are automatically applied proportionally to all</tspan>
+    </text>
+    <text id="scales and weights." fill="black" style="fill:black;fill-opacity:1;white-space: pre" xml:space="preserve" font-family="Inter" font-size="13" letter-spacing="0em">
+      <tspan x="776" y="2024.73">scales and weights.</tspan>
+    </text>
+    <g id="Group_5">
+      <path id="Vector_9" d="M1291.84 1935.63L1293.41 1937.2C1294.27 1938.08 1295.28 1938.02 1296.19 1936.99L1308.33 1923.35L1307.35 1922.37L1295.3 1935.91C1294.94 1936.3 1294.61 1936.4 1294.14 1935.93L1293.1 1934.9C1292.64 1934.45 1292.74 1934.11 1293.14 1933.74L1306.64 1921.31L1305.66 1920.34L1292.05 1932.86C1291.05 1933.78 1290.98 1934.76 1291.84 1935.63ZM1300.82 1916.13C1300.41 1916.54 1300.37 1917.11 1300.6 1917.49C1300.83 1917.85 1301.3 1918.1 1301.92 1917.94C1303.09 1917.61 1304.44 1917.46 1305.7 1918.13L1305.16 1919.55C1304.84 1920.35 1305.02 1920.93 1305.5 1921.44L1307.56 1923.5C1308.02 1923.98 1308.46 1923.99 1308.97 1923.89L1309.86 1923.74L1310.38 1924.25L1310.34 1924.7C1310.32 1925.16 1310.45 1925.56 1310.89 1926L1311.57 1926.66C1312.03 1927.12 1312.67 1927.16 1313.13 1926.7L1315.73 1924.09C1316.19 1923.62 1316.16 1923.02 1315.69 1922.56L1315.01 1921.88C1314.57 1921.44 1314.2 1921.27 1313.74 1921.3L1313.27 1921.35L1312.78 1920.86L1312.98 1919.92C1313.11 1919.38 1312.94 1918.93 1312.41 1918.4L1310.15 1916.16C1307.56 1913.6 1303.03 1913.96 1300.82 1916.13ZM1302.23 1916.54C1303.99 1915.27 1307.43 1915.41 1308.97 1916.94L1311.43 1919.38C1311.64 1919.58 1311.68 1919.74 1311.62 1920.04L1311.32 1921.37L1312.67 1922.71L1313.55 1922.66C1313.78 1922.65 1313.85 1922.67 1314.02 1922.83L1314.53 1923.33L1312.36 1925.5L1311.86 1925C1311.7 1924.83 1311.67 1924.76 1311.68 1924.52L1311.73 1923.65L1310.4 1922.31L1309.03 1922.54C1308.75 1922.6 1308.62 1922.58 1308.39 1922.37L1306.61 1920.59C1306.39 1920.38 1306.37 1920.25 1306.51 1919.91L1307.43 1917.62C1306.21 1916.35 1304.02 1916.12 1302.31 1916.7C1302.17 1916.75 1302.13 1916.62 1302.23 1916.54Z" fill="black" style="fill:black;fill-opacity:1;" />
+    </g>
+    <text id="Exporting" fill="black" style="fill:black;fill-opacity:1;white-space: pre" xml:space="preserve" font-family="Inter" font-size="13" font-weight="bold" letter-spacing="0em">
+      <tspan x="1289" y="1952.73">Exporting</tspan>
+    </text>
+    <text id="Symbols should be outlined when exporting to ensure the" fill="black" style="fill:black;fill-opacity:1;white-space: pre" xml:space="preserve" font-family="Inter" font-size="13" letter-spacing="0em">
+      <tspan x="1289" y="1970.73">Symbols should be outlined when exporting to ensure the</tspan>
+    </text>
+    <text id="design is preserved when submitting to Xcode." fill="black" style="fill:black;fill-opacity:1;white-space: pre" xml:space="preserve" font-family="Inter" font-size="13" letter-spacing="0em">
+      <tspan x="1289" y="1988.73">design is preserved when submitting to Xcode.</tspan>
+    </text>
+    <text id="template-version" fill="black" style="fill:black;fill-opacity:1;white-space: pre" xml:space="preserve" font-family="Inter" font-size="13" letter-spacing="0em">
+      <tspan x="2948.26" y="1932.73">Template v.7.0</tspan>
+    </text>
+    <text id="Requires Xcode 26 or greater" fill="black" style="fill:black;fill-opacity:1;white-space: pre" xml:space="preserve" font-family="Inter" font-size="13" letter-spacing="0em">
+      <tspan x="2856.34" y="1950.73">Requires Xcode 26 or greater</tspan>
+    </text>
+    <text id="descriptive-name" x="3036" y="1969" fill="black" font-family="sans-serif" font-size="13" text-anchor="end">Generated from animation.fill</text>
+    <text id="Typeset at 100.0 points" fill="black" style="fill:black;fill-opacity:1;white-space: pre" xml:space="preserve" font-family="Inter" font-size="13" letter-spacing="0em">
+      <tspan x="2892.56" y="1986.73">Typeset at 100.0 points</tspan>
+    </text>
+    <text id="Small" fill="black" style="fill:black;fill-opacity:1;white-space: pre" xml:space="preserve" font-family="Inter" font-size="13" letter-spacing="0em">
+      <tspan x="263" y="725.727">Small</tspan>
+    </text>
+    <text id="Medium_2" fill="black" style="fill:black;fill-opacity:1;white-space: pre" xml:space="preserve" font-family="Inter" font-size="13" letter-spacing="0em">
+      <tspan x="263" y="1155.73">Medium</tspan>
+    </text>
+    <text id="Large" fill="black" style="fill:black;fill-opacity:1;white-space: pre" xml:space="preserve" font-family="Inter" font-size="13" letter-spacing="0em">
+      <tspan x="263" y="1585.73">Large</tspan>
+    </text>
+  </g>
+  <g id="Guides">
+    <g id="H-reference">
+      <path id="Vector_10" d="M339.994 696H342.638L368.329 628.868H369.031V625.541H367.123L339.994 696ZM350.689 671.52H385.982L385.232 669.272H351.439L350.689 671.52ZM394.12 696H396.764L369.639 625.541H368.433V628.868L394.12 696Z" fill="#27AAE1" style="fill:#27AAE1;fill:color(display-p3 0.1529 0.6667 0.8824);fill-opacity:1;" />
+    </g>
+    <line id="Baseline-S" stroke-width="0.5" stroke="#27AAE1" x1="263" x2="3036" y1="696" y2="696" />
+    <line id="Capline-S" stroke-width="0.5" stroke="#27AAE1" x1="263" x2="3036" y1="625.541" y2="625.541" />
+    <g id="H-reference_2">
+      <path id="Vector_11" d="M339.994 1126H342.638L368.329 1058.87H369.031V1055.54H367.123L339.994 1126ZM350.689 1101.52H385.982L385.232 1099.27H351.439L350.689 1101.52ZM394.12 1126H396.764L369.639 1055.54H368.433V1058.87L394.12 1126Z" fill="#27AAE1" style="fill:#27AAE1;fill:color(display-p3 0.1529 0.6667 0.8824);fill-opacity:1;" />
+    </g>
+    <line id="Baseline-M" stroke-width="0.5" stroke="#27AAE1" x1="263" x2="3036" y1="1126" y2="1126" />
+    <line id="Capline-M" stroke-width="0.5" stroke="#27AAE1" x1="263" x2="3036" y1="1055.54" y2="1055.54" />
+    <g id="H-reference_3">
+      <path id="Vector_12" d="M339.994 1556H342.638L368.329 1488.87H369.031V1485.54H367.123L339.994 1556ZM350.689 1531.52H385.982L385.232 1529.27H351.439L350.689 1531.52ZM394.12 1556H396.764L369.639 1485.54H368.433V1488.87L394.12 1556Z" fill="#27AAE1" style="fill:#27AAE1;fill:color(display-p3 0.1529 0.6667 0.8824);fill-opacity:1;" />
+    </g>
+    <line id="Baseline-L" stroke-width="0.5" stroke="#27AAE1" x1="263" x2="3036" y1="1556" y2="1556" />
+    <line id="Capline-L" stroke-width="0.5" stroke="#27AAE1" x1="263" x2="3036" y1="1485.54" y2="1485.54" />
+    <line id="right-margin-Black-S" stroke-width="0.5" stroke="#00AEEF" x1="2977.3997" x2="2977.3997" y1="600.785" y2="720.121" />
+    <line id="left-margin-Black-S" stroke-width="0.5" stroke="#00AEEF" x1="2889.4003" x2="2889.4003" y1="600.785" y2="720.121" />
+    <line id="right-margin-Regular-S" stroke-width="0.5" stroke="#00AEEF" x1="1493.8447" x2="1493.8447" y1="600.785" y2="720.121" />
+    <line id="left-margin-Regular-S" stroke-width="0.5" stroke="#00AEEF" x1="1405.8453" x2="1405.8453" y1="600.785" y2="720.121" />
+    <line id="right-margin-Ultralight-S" stroke-width="0.5" stroke="#00AEEF" x1="603.7107" x2="603.7107" y1="600.785" y2="720.121" />
+    <line id="left-margin-Ultralight-S" stroke-width="0.5" stroke="#00AEEF" x1="515.7113" x2="515.7113" y1="600.785" y2="720.121" />
+  </g>
+  <g id="Symbols">
+    <g id="Black-S">
+      <path id="Black-S-path-1" d="M 2957.4361 622.7705 C 2959.0169 622.7706 2960.4715 623.6353 2961.2285 625.023 L 2968.7471 638.8055 C 2970.2702 641.5986 2969.5109 645.0866 2966.9657 646.9955 C 2965.025 648.4506 2962.4296 648.6851 2960.2602 647.6004 L 2956.2003 645.5705 L 2952.4003 653.1705 L 2961.6552 684.6467 C 2963.4013 683.607 2965.1558 682.4803 2966.9064 681.2438 C 2968.192 680.3356 2969.9688 680.6411 2970.877 681.9266 C 2971.7852 683.2122 2971.4797 684.989 2970.1942 685.8972 C 2958.1611 694.3978 2945.8514 698.7705 2933.4003 698.7705 C 2920.9494 698.7705 2908.6395 694.3978 2896.6064 685.8972 C 2895.3209 684.989 2895.0154 683.2122 2895.9236 681.9266 C 2896.8318 680.6411 2898.6087 680.3356 2899.8943 681.2438 C 2901.6328 682.4719 2903.3741 683.5941 2905.1081 684.628 L 2912.9753 653.1705 L 2909.6503 653.1705 C 2904.9283 653.1705 2901.1003 656.9986 2901.1003 661.7205 C 2901.1003 663.2945 2899.8243 664.5705 2898.2503 664.5705 C 2896.6763 664.5705 2895.4003 663.2945 2895.4003 661.7205 C 2895.4003 653.8503 2901.7802 647.4705 2909.6503 647.4705 L 2933.4003 647.4705 L 2939.5046 634.2447 C 2942.7327 627.2509 2949.7331 622.7705 2957.4361 622.7705 Z M 2930.4576 672.1705 C 2927.6615 672.1709 2925.1639 673.9215 2924.2083 676.5492 L 2918.9944 690.8809 C 2923.8204 692.3455 2928.6233 693.0705 2933.4003 693.0705 C 2938.1761 693.0705 2942.9774 692.3447 2947.8023 690.8809 L 2942.5921 676.5492 C 2941.6368 673.9215 2939.1391 672.1709 2936.343 672.1705 L 2930.4576 672.1705 Z" fill="#000000" fill-rule="evenodd" />
+    </g>
+    <g id="Regular-S">
+      <path id="Regular-S-path-1" d="M 1473.8811 622.7705 C 1475.4619 622.7706 1476.9165 623.6353 1477.6735 625.023 L 1485.1921 638.8055 C 1486.7152 641.5986 1485.9559 645.0866 1483.4107 646.9955 C 1481.47 648.4506 1478.8746 648.6851 1476.7052 647.6004 L 1472.6453 645.5705 L 1468.8453 653.1705 L 1478.1002 684.6467 C 1479.8463 683.607 1481.6008 682.4803 1483.3514 681.2438 C 1484.637 680.3356 1486.4138 680.6411 1487.322 681.9266 C 1488.2302 683.2122 1487.9247 684.989 1486.6392 685.8972 C 1474.6061 694.3978 1462.2964 698.7705 1449.8453 698.7705 C 1437.3944 698.7705 1425.0845 694.3978 1413.0514 685.8972 C 1411.7659 684.989 1411.4604 683.2122 1412.3686 681.9266 C 1413.2768 680.6411 1415.0537 680.3356 1416.3393 681.2438 C 1418.0778 682.4719 1419.8191 683.5941 1421.5531 684.628 L 1429.4203 653.1705 L 1426.0953 653.1705 C 1421.3733 653.1705 1417.5453 656.9986 1417.5453 661.7205 C 1417.5453 663.2945 1416.2693 664.5705 1414.6953 664.5705 C 1413.1213 664.5705 1411.8453 663.2945 1411.8453 661.7205 C 1411.8453 653.8503 1418.2252 647.4705 1426.0953 647.4705 L 1449.8453 647.4705 L 1455.9496 634.2447 C 1459.1777 627.2509 1466.1781 622.7705 1473.8811 622.7705 Z M 1446.9026 672.1705 C 1444.1065 672.1709 1441.6089 673.9215 1440.6533 676.5492 L 1435.4394 690.8809 C 1440.2654 692.3455 1445.0683 693.0705 1449.8453 693.0705 C 1454.6211 693.0705 1459.4224 692.3447 1464.2473 690.8809 L 1459.0371 676.5492 C 1458.0818 673.9215 1455.5841 672.1709 1452.788 672.1705 L 1446.9026 672.1705 Z" fill="#000000" fill-rule="evenodd" />
+    </g>
+    <g id="Ultralight-S">
+      <path id="Ultralight-S-path-1" d="M 583.7471 622.7705 C 585.3279 622.7706 586.7825 623.6353 587.5395 625.023 L 595.0581 638.8055 C 596.5812 641.5986 595.8219 645.0866 593.2767 646.9955 C 591.336 648.4506 588.7406 648.6851 586.5712 647.6004 L 582.5113 645.5705 L 578.7113 653.1705 L 587.9662 684.6467 C 589.7123 683.607 591.4668 682.4803 593.2174 681.2438 C 594.503 680.3356 596.2798 680.6411 597.188 681.9266 C 598.0962 683.2122 597.7907 684.989 596.5052 685.8972 C 584.4721 694.3978 572.1624 698.7705 559.7113 698.7705 C 547.2604 698.7705 534.9505 694.3978 522.9174 685.8972 C 521.6319 684.989 521.3264 683.2122 522.2346 681.9266 C 523.1428 680.6411 524.9197 680.3356 526.2053 681.2438 C 527.9438 682.4719 529.6851 683.5941 531.4191 684.628 L 539.2863 653.1705 L 535.9613 653.1705 C 531.2393 653.1705 527.4113 656.9986 527.4113 661.7205 C 527.4113 663.2945 526.1353 664.5705 524.5613 664.5705 C 522.9873 664.5705 521.7113 663.2945 521.7113 661.7205 C 521.7113 653.8503 528.0912 647.4705 535.9613 647.4705 L 559.7113 647.4705 L 565.8156 634.2447 C 569.0437 627.2509 576.0441 622.7705 583.7471 622.7705 Z M 556.7686 672.1705 C 553.9725 672.1709 551.4749 673.9215 550.5193 676.5492 L 545.3054 690.8809 C 550.1314 692.3455 554.9343 693.0705 559.7113 693.0705 C 564.4871 693.0705 569.2884 692.3447 574.1133 690.8809 L 568.9031 676.5492 C 567.9478 673.9215 565.4501 672.1709 562.654 672.1705 L 556.7686 672.1705 Z" fill="#000000" fill-rule="evenodd" />
+    </g>
+  </g>
+</svg>
