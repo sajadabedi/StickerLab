@@ -18,12 +18,14 @@ struct StickerItem: Identifiable, Sendable {
   var art: Artwork
   var placement: Placement
   var rotation: Double
+  var zIndex: Double
 }
 
 struct Bench: View {
-  private static let peekingDetent: PresentationDetent = .height(78)
+  private static let peekingDetent: PresentationDetent = .height(80)
 
   @State private var stickers: [StickerItem]
+  @State private var topZIndex: Double = 3
   @State private var mode: PreviewMode
   @State private var tab: ControlTab = .foil
   @State private var finish = Finish()
@@ -46,7 +48,7 @@ struct Bench: View {
         progress: lift,
         position: CGSize(width: lift == 1 ? -1 : 0, height: lift == 1 ? -1 : 0))
       _stickers = State(initialValue: [
-        StickerItem(label: label, art: initialArtwork, placement: placement, rotation: -9)
+        StickerItem(label: label, art: initialArtwork, placement: placement, rotation: -9, zIndex: 1)
       ])
     } else {
       _stickers = State(initialValue: [])
@@ -80,15 +82,18 @@ struct Bench: View {
     ]
     work = Task {
       var loaded: [StickerItem] = []
-      for (source, origin, rotation) in starters {
+      for (index, (source, origin, rotation)) in starters.enumerated() {
         guard !Task.isCancelled else { return }
         if let art = await source.prepare(foil: foil) {
           let placement = Placement(origin: origin, position: origin)
           loaded.append(
-            StickerItem(label: source.label, art: art, placement: placement, rotation: rotation))
+            StickerItem(
+              label: source.label, art: art, placement: placement, rotation: rotation,
+              zIndex: Double(index + 1)))
         }
       }
       guard !Task.isCancelled else { return }
+      topZIndex = Double(loaded.count)
       stickers = loaded
     }
   }
@@ -107,11 +112,13 @@ struct Bench: View {
         width: Double.random(in: -0.25...0.25),
         height: Double.random(in: -0.25...0.25))
       let rotation = Double.random(in: -10...10)
+      topZIndex += 1
       let item = StickerItem(
         label: source.label,
         art: art,
         placement: Placement(origin: offset, position: offset),
-        rotation: rotation)
+        rotation: rotation,
+        zIndex: topZIndex)
       withAnimation(reduced ? nil : .spring(response: 0.35, dampingFraction: 0.8)) {
         stickers.append(item)
       }
@@ -119,11 +126,10 @@ struct Bench: View {
   }
 
   private func bringToFront(_ id: UUID) {
-    guard let index = stickers.firstIndex(where: { $0.id == id }),
-      index != stickers.indices.last
-    else { return }
-    let item = stickers.remove(at: index)
-    stickers.append(item)
+    guard let index = stickers.firstIndex(where: { $0.id == id }) else { return }
+    guard stickers[index].zIndex < topZIndex else { return }
+    topZIndex += 1
+    stickers[index].zIndex = topZIndex
   }
 
   var body: some View {
@@ -146,6 +152,7 @@ struct Bench: View {
                   onFocus: { bringToFront(item.id) },
                   placement: $item.placement
                 )
+                .zIndex(item.zIndex)
                 .accessibilityLabel(item.label + " sticker")
               }
             }
@@ -201,49 +208,56 @@ struct Bench: View {
   }
 
   private var controlsSheet: some View {
-    VStack(spacing: 14) {
-      HStack(spacing: 10) {
-        Picker("Mode", selection: $mode) {
-          ForEach(PreviewMode.allCases) { mode in
-            Text(mode.rawValue).tag(mode)
-          }
-        }
-        .pickerStyle(.segmented)
-
-        Menu {
-          Button("Reset controls", systemImage: "arrow.counterclockwise") {
-            finish = Finish()
-            manual = .zero
-          }
-          Button("Reset stickers", systemImage: "sparkles.rectangle.stack") {
-            loadDefaults()
-          }
-          Divider()
-          ForEach(Snapshot.defaultFormats, id: \.title) { format in
-            Button("Copy " + format.title) {
-              export = Snapshot(finish: finish, previewOnlyRollPitch: [manual.x, manual.y]).export(
-                using: format)
-              UIPasteboard.general.string = export
+    GeometryReader { sheetGeo in
+      let reveal = min(1, max(0, (sheetGeo.size.height - 110) / 50))
+      VStack(spacing: 14) {
+        HStack(spacing: 10) {
+          Picker("Mode", selection: $mode) {
+            ForEach(PreviewMode.allCases) { mode in
+              Text(mode.rawValue).tag(mode)
             }
           }
-        } label: {
-          Image(systemName: "ellipsis.circle")
-            .font(.title3)
-            .frame(width: 36, height: 36)
-        }
-        .accessibilityLabel("Reset or export")
-      }
-      .padding(.top, 20)
+          .pickerStyle(.segmented)
 
-      Controls(
-        f: $finish,
-        manual: $manual,
-        tab: $tab,
-        available: motion.available && !reduced
-      )
+          Menu {
+            Button("Reset controls", systemImage: "arrow.counterclockwise") {
+              finish = Finish()
+              manual = .zero
+            }
+            Button("Reset stickers", systemImage: "sparkles.rectangle.stack") {
+              loadDefaults()
+            }
+            Divider()
+            ForEach(Snapshot.defaultFormats, id: \.title) { format in
+              Button("Copy " + format.title) {
+                export = Snapshot(finish: finish, previewOnlyRollPitch: [manual.x, manual.y]).export(
+                  using: format)
+                UIPasteboard.general.string = export
+              }
+            }
+          } label: {
+            Image(systemName: "ellipsis.circle")
+              .font(.title3)
+              .frame(width: 36, height: 36)
+          }
+          .accessibilityLabel("Reset or export")
+        }
+        .padding(.top, 24)
+
+        if sheetGeo.size.height > 110 {
+          Controls(
+            f: $finish,
+            manual: $manual,
+            tab: $tab,
+            available: motion.available && !reduced
+          )
+          .opacity(reveal)
+        }
+      }
+      .padding(.horizontal, 20)
+      .padding(.bottom, 12)
+      .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
     }
-    .padding(.horizontal, 20)
-    .padding(.bottom, 12)
     .alert("Text or emoji", isPresented: $entering) {
       TextField("Sticker", text: $title)
       Button("Cancel", role: .cancel) {}
