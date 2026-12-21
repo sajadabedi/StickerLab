@@ -120,7 +120,11 @@ struct Sticker<Tilt: TiltProviding>: View {
   let motion: Tilt
   let manual: SIMD2<Double>
   let peelMode: Bool
-  let extraHeight: CGFloat
+  let boardSize: CGSize
+  let side: CGFloat
+  var rotation: Double = -9
+  var coordinateSpace: CoordinateSpace = .named("board")
+  var onFocus: () -> Void = {}
   @Binding var placement: Placement
   @State private var drag = SIMD2<Double>.zero
   @State private var start: Placement?
@@ -130,52 +134,48 @@ struct Sticker<Tilt: TiltProviding>: View {
   @Environment(\.accessibilityReduceMotion) var reduced
 
   var body: some View {
-    GeometryReader { proxy in
-      let size = proxy.size
-      let side = min(size.width, max(1, size.height - extraHeight))
-      let t = simd_clamp(
-        motion.tilt * finish.sensitivity + drag + manual, SIMD2(repeating: -1), SIMD2(repeating: 1))
-      let room = travel(size, side)
-      let centre = CGPoint(x: size.width / 2, y: size.height / 2)
-      let home = point(placement.origin, centre, room)
-      let current = point(placement.position, centre, room)
-      ZStack {
-        if peelMode || placement.progress > 0 {
-          (outline ?? art.defaultOutline).applying(
-            CGAffineTransform(scaleX: side / 1024, y: side / 1024)
-          )
-          .stroke(
-            Color.black.opacity(0.22),
-            style: StrokeStyle(lineWidth: 2.2, lineCap: .round, dash: [0.01, 7])
-          )
-          .frame(width: side, height: side)
-          .clipShape(
-            PeelReveal(
-              direction: placement.direction,
-              extent: art.projection(for: placement.corner) + (finish.border + 3) * sqrt(2) / 1024,
-              progress: placement.progress)
-          )
-          .rotationEffect(.degrees(-9))
-          .position(home)
-        }
-        Surface(
-          side: side, atlas: Image(decorative: art.atlas, scale: 1), finish: finish,
-          extent: art.projection(for: placement.corner), direction: placement.direction,
-          x: t.x, y: t.y, peel: placement.progress
+    let t = simd_clamp(
+      motion.tilt * finish.sensitivity + drag + manual, SIMD2(repeating: -1), SIMD2(repeating: 1))
+    let room = travel(boardSize, side)
+    let centre = CGPoint(x: boardSize.width / 2, y: boardSize.height / 2)
+    let home = point(placement.origin, centre, room)
+    let current = point(placement.position, centre, room)
+    ZStack {
+      if peelMode || placement.progress > 0 {
+        (outline ?? art.defaultOutline).applying(
+          CGAffineTransform(scaleX: side / 1024, y: side / 1024)
         )
-        .shadow(
-          color: .black.opacity(finish.shadow), radius: side * (placement.detached ? 0.03 : 0.014),
-          y: side * (placement.detached ? 0.025 : 0.01)
+        .stroke(
+          Color.black.opacity(0.22),
+          style: StrokeStyle(lineWidth: 2.2, lineCap: .round, dash: [0.01, 7])
         )
-        .rotationEffect(.degrees(-9))
-        .rotation3DEffect(.degrees(reduced ? 0 : -10 * t.y), axis: (1, 0, 0), perspective: 0.28)
-        .rotation3DEffect(.degrees(reduced ? 0 : 10 * t.x), axis: (0, 1, 0), perspective: 0.28)
-        .position(current)
+        .frame(width: side, height: side)
+        .clipShape(
+          PeelReveal(
+            direction: placement.direction,
+            extent: art.projection(for: placement.corner) + (finish.border + 3) * sqrt(2) / 1024,
+            progress: placement.progress)
+        )
+        .rotationEffect(.degrees(rotation))
+        .position(home)
+        .allowsHitTesting(false)
       }
-      .frame(width: size.width, height: size.height)
+      Surface(
+        side: side, atlas: Image(decorative: art.atlas, scale: 1), finish: finish,
+        extent: art.projection(for: placement.corner), direction: placement.direction,
+        x: t.x, y: t.y, peel: placement.progress
+      )
+      .shadow(
+        color: .black.opacity(finish.shadow), radius: side * (placement.detached ? 0.03 : 0.014),
+        y: side * (placement.detached ? 0.025 : 0.01)
+      )
+      .rotationEffect(.degrees(rotation))
+      .rotation3DEffect(.degrees(reduced ? 0 : -10 * t.y), axis: (1, 0, 0), perspective: 0.28)
+      .rotation3DEffect(.degrees(reduced ? 0 : 10 * t.x), axis: (0, 1, 0), perspective: 0.28)
       .contentShape(Rectangle())
       .gesture(
-        DragGesture(minimumDistance: 1).onChanged { g in
+        DragGesture(minimumDistance: 1, coordinateSpace: coordinateSpace).onChanged { g in
+          if start == nil && drag == .zero { onFocus() }
           if peelMode {
             if start == nil {
               placement.selectCorner(at: g.startLocation, centre: home)
@@ -212,7 +212,9 @@ struct Sticker<Tilt: TiltProviding>: View {
           start = nil
           withAnimation(reduced ? nil : .spring(duration: 0.48, bounce: 0.14)) { drag = .zero }
         })
+      .position(current)
     }
+    .frame(width: boardSize.width, height: boardSize.height)
     .task(id: finish.border) {
       let width = finish.border
       guard width != Finish().border else {
@@ -231,7 +233,7 @@ struct Sticker<Tilt: TiltProviding>: View {
 
   func travel(_ size: CGSize, _ side: CGFloat) -> CGSize {
     let rect = art.bounds.offsetBy(dx: -512, dy: -512).applying(
-      CGAffineTransform(rotationAngle: -Double.pi / 20))
+      CGAffineTransform(rotationAngle: rotation * .pi / 180))
     let pad = finish.border + 6
     let w = max(abs(rect.minX), abs(rect.maxX)) + pad
     let h = max(abs(rect.minY), abs(rect.maxY)) + pad

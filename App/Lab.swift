@@ -6,10 +6,18 @@ import UniformTypeIdentifiers
 }
 
 enum PreviewMode: String, CaseIterable, Identifiable, Hashable, Sendable {
-  case tilt = "Tilt"
   case peel = "Peel"
+  case tilt = "Tilt"
 
   var id: Self { self }
+}
+
+struct StickerItem: Identifiable, Sendable {
+  let id = UUID()
+  var label: String
+  var art: Artwork
+  var placement: Placement
+  var rotation: Double
 }
 
 struct Bench: View {
@@ -17,15 +25,35 @@ struct Bench: View {
     "Sci-Fi", "Fantasy", "Action", "Animation", "Comedy", "Crime", "Documentary", "Drama", "Horror",
     "Mystery", "Romance", "Thriller",
   ]
-  @State private var name = "Sci-Fi"
-  @State private var art: Artwork?
+
+  @State private var stickers: [StickerItem]
+  @State private var mode: PreviewMode
+  @State private var tab: ControlTab = .foil
+  @State private var finish = Finish()
+  @State private var manual = SIMD2<Double>.zero
+  @State private var motion = Motion()
+  @State private var controlsOpen = false
+  @State private var importing = false
+  @State private var entering = false
+  @State private var title = "🪩"
+  @State private var failed = false
+  @State private var work: Task<Void, Never>?
+  @Namespace private var fabNamespace
+  @Environment(\.scenePhase) var phase
+  @Environment(\.accessibilityReduceMotion) var reduced
 
   init(initialArtwork: Artwork? = nil, label: String = "Sci-Fi", lift: Double = 0) {
-    _name = State(initialValue: label)
-    _mode = State(initialValue: lift > 0 ? .peel : .tilt)
-    _placement = State(
-      initialValue: Placement(progress: lift, position: CGSize(width: lift == 1 ? -1 : 0, height: lift == 1 ? -1 : 0)))
-    _art = State(initialValue: initialArtwork)
+    _mode = State(initialValue: .peel)
+    if let initialArtwork {
+      let placement = Placement(
+        progress: lift,
+        position: CGSize(width: lift == 1 ? -1 : 0, height: lift == 1 ? -1 : 0))
+      _stickers = State(initialValue: [
+        StickerItem(label: label, art: initialArtwork, placement: placement, rotation: -9)
+      ])
+    } else {
+      _stickers = State(initialValue: [])
+    }
   }
 
   #if DEBUG
@@ -42,124 +70,125 @@ struct Bench: View {
       return Artwork.prepare(icon, foil: foil)
     }()
   #endif
-  @State private var mode: PreviewMode
-  @State private var placement: Placement
-  @State private var tab: ControlTab = .foil
-  @State private var finish = Finish()
-  @State private var manual = SIMD2<Double>.zero
-  @State private var motion = Motion()
-  @State private var importing = false
-  @State private var entering = false
-  @State private var title = "🪩"
-  @State private var failed = false
-  @State private var work: Task<Void, Never>?
-  @Environment(\.scenePhase) var phase
-  @Environment(\.accessibilityReduceMotion) var reduced
 
-  func load(_ source: some ArtworkSource) {
+  private func loadDefaults() {
     work?.cancel()
     guard let foil = UIImage(named: "Foil")?.cgImage else {
       failed = true
       return
     }
+    let starters: [(any ArtworkSource, CGSize, Double)] = [
+      (GenreArtwork(name: "Sci-Fi"), CGSize(width: -0.45, height: -0.46), -8),
+      (TextArtwork("🦋", label: "Butterfly"), CGSize(width: 0.46, height: -0.02), 7),
+      (GenreArtwork(name: "Action"), CGSize(width: -0.32, height: 0.48), -5),
+    ]
     work = Task {
-      let result = await source.prepare(foil: foil)
+      var loaded: [StickerItem] = []
+      for (source, origin, rotation) in starters {
+        guard !Task.isCancelled else { return }
+        if let art = await source.prepare(foil: foil) {
+          let placement = Placement(origin: origin, position: origin)
+          loaded.append(
+            StickerItem(label: source.label, art: art, placement: placement, rotation: rotation))
+        }
+      }
       guard !Task.isCancelled else { return }
-      guard let result else {
+      stickers = loaded
+    }
+  }
+
+  private func addSticker(_ source: some ArtworkSource) {
+    guard let foil = UIImage(named: "Foil")?.cgImage else {
+      failed = true
+      return
+    }
+    Task {
+      guard let art = await source.prepare(foil: foil) else {
         failed = true
         return
       }
-      placement = Placement()
-      name = source.label
-      art = result
+      let offset = CGSize(
+        width: Double.random(in: -0.25...0.25),
+        height: Double.random(in: -0.25...0.25))
+      let rotation = Double.random(in: -10...10)
+      let item = StickerItem(
+        label: source.label,
+        art: art,
+        placement: Placement(origin: offset, position: offset),
+        rotation: rotation)
+      withAnimation(reduced ? nil : .spring(response: 0.35, dampingFraction: 0.8)) {
+        stickers.append(item)
+      }
     }
+  }
+
+  private func bringToFront(_ id: UUID) {
+    guard let index = stickers.firstIndex(where: { $0.id == id }),
+      index != stickers.indices.last
+    else { return }
+    let item = stickers.remove(at: index)
+    stickers.append(item)
   }
 
   var body: some View {
     let active = phase == .active && !reduced && finish.motion
     GeometryReader { geo in
-      let wide = geo.size.width >= 900 || geo.size.width > 700 && geo.size.width > geo.size.height
-      let panelHeight = min(320, geo.size.height * 0.41)
-      let layout = wide ? AnyLayout(HStackLayout(spacing: 0)) : AnyLayout(VStackLayout(spacing: 0))
-      layout {
-        if wide { panel.frame(width: 350) }
-        VStack(spacing: 8) {
-          HStack {
-            Menu {
-              Button("🦋 Butterfly") { load(TextArtwork("🦋", label: "Butterfly")) }
-              Divider()
-              ForEach(Self.genres, id: \.self) { genre in
-                Button {
-                  load(GenreArtwork(name: genre))
-                } label: {
-                  Label(genre, image: "Genres/" + genre)
-                }
-              }
-            } label: {
-              HStack {
-                Text(name).font(.title2.bold()).lineLimit(1)
-                Image(systemName: "chevron.down.circle.fill")
-              }
+      let side = min(230, max(165, min(geo.size.width, geo.size.height) * 0.46))
+      ZStack {
+        Color(white: 0.96).ignoresSafeArea()
+
+        if stickers.isEmpty {
+          ProgressView()
+        } else {
+          ZStack {
+            ForEach($stickers) { $item in
+              Sticker(
+                art: item.art, finish: finish, motion: motion, manual: manual,
+                peelMode: mode == .peel, boardSize: geo.size, side: side,
+                rotation: item.rotation, coordinateSpace: .named("board"),
+                onFocus: { bringToFront(item.id) },
+                placement: $item.placement
+              )
+              .accessibilityLabel(item.label + " sticker")
             }
-            Spacer()
-            Menu {
-              Button("Text or emoji", systemImage: "textformat") { entering = true }
-              Button("Image or SVG", systemImage: "folder") { importing = true }
-            } label: {
-              Image(systemName: "plus").frame(width: 28, height: 32)
-            }
-            .buttonStyle(.glass).accessibilityLabel("Add artwork")
-          }.padding(.horizontal, 20)
-          if let art {
-            Sticker(
-              art: art, finish: finish, motion: motion, manual: manual,
-              peelMode: mode == .peel, extraHeight: !wide && mode == .peel ? panelHeight : 0,
-              placement: $placement
-            )
-            .id(art.id)
-            .accessibilityLabel(name + " sticker")
-          } else {
-            Spacer()
-            ProgressView()
-            Spacer()
           }
-          HStack {
-            Text(hint).foregroundStyle(.secondary)
-            if placement.progress > 0 {
-              Button(placement.detached ? "Stick here" : "Reattach") {
-                withAnimation(reduced ? nil : .easeInOut(duration: 0.25)) {
-                  placement.release(moving: true)
-                }
-              }
+          .frame(width: geo.size.width, height: geo.size.height)
+          .coordinateSpace(name: "board")
+        }
+
+        if let detachedIndex = stickers.lastIndex(where: { $0.placement.detached }), !controlsOpen {
+          Button("Stick here") {
+            withAnimation(reduced ? nil : .easeInOut(duration: 0.25)) {
+              stickers[detachedIndex].placement.release(moving: true)
             }
-          }.font(.footnote).padding(.horizontal).frame(minHeight: 32)
-          Picker("Preview", selection: $mode) {
-            ForEach(PreviewMode.allCases) { mode in
-              Text(mode.rawValue).tag(mode)
-            }
-          }.pickerStyle(.segmented).padding(.horizontal, 22).padding(.bottom, 10)
-        }.frame(maxWidth: .infinity, maxHeight: .infinity)
-        if !wide && mode == .tilt { panel.frame(height: panelHeight) }
+          }
+          .font(.subheadline.weight(.medium))
+          .padding(.horizontal, 16)
+          .padding(.vertical, 10)
+          .background(.regularMaterial, in: Capsule())
+          .shadow(color: .black.opacity(0.08), radius: 10, y: 4)
+          .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)
+          .padding(.bottom, 26)
+        }
+
+        fabOverlay(in: geo.size)
+          .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomTrailing)
+          .padding(20)
       }
     }
-    .background(
-      RadialGradient(
-        colors: [Color.white, Color(red: 0.85, green: 0.86, blue: 0.93)], center: .center,
-        startRadius: 0, endRadius: 480
-      ).ignoresSafeArea()
-    )
-    .preferredColorScheme(.light).tint(.indigo)
-    .onAppear { if art == nil { load(GenreArtwork(name: name)) } }
+    .preferredColorScheme(.light)
+    .tint(.primary)
+    .onAppear { if stickers.isEmpty { loadDefaults() } }
     .onChange(of: active, initial: true) { _, on in motion.start(on) }
     .onDisappear { motion.start(false) }
     .alert("Text or emoji", isPresented: $entering) {
       TextField("Sticker", text: $title)
       Button("Cancel", role: .cancel) {}
-      Button("Use") { load(TextArtwork(title)) }
+      Button("Add") { addSticker(TextArtwork(title)) }
     }
     .fileImporter(isPresented: $importing, allowedContentTypes: [.image, .svg]) { result in
       guard case .success(let url) = result else { return }
-      load(Artwork.fileSource(for: url))
+      addSticker(Artwork.fileSource(for: url))
     }
     .alert("Couldn’t read the artwork", isPresented: $failed) {
       Button("OK") {}
@@ -167,21 +196,92 @@ struct Bench: View {
       Text("Choose an image with visible content or try a simpler SVG.")
     }
   }
-  var hint: String {
-    if mode == .tilt { return "Drag to move the light" }
-    if placement.detached { return "Drag and release to stick it down" }
-    if placement.progress > 0 { return "Release to spring back" }
-    return "Drag any corner towards the opposite corner"
-  }
 
-  var panel: some View {
-    Controls(f: $finish, manual: $manual, tab: $tab, available: motion.available && !reduced)
+  @ViewBuilder
+  private func fabOverlay(in size: CGSize) -> some View {
+    let toggleAnimation: Animation? =
+      reduced ? nil : .spring(response: 0.36, dampingFraction: 0.84)
+
+    if controlsOpen {
+      VStack(spacing: 12) {
+        HStack(spacing: 10) {
+          Picker("Mode", selection: $mode) {
+            ForEach(PreviewMode.allCases) { mode in
+              Text(mode.rawValue).tag(mode)
+            }
+          }
+          .pickerStyle(.segmented)
+
+          Menu {
+            Button("Text or emoji", systemImage: "textformat") { entering = true }
+            Button("Image or SVG", systemImage: "folder") { importing = true }
+            Divider()
+            Button("🦋 Butterfly") { addSticker(TextArtwork("🦋", label: "Butterfly")) }
+            ForEach(Self.genres, id: \.self) { genre in
+              Button {
+                addSticker(GenreArtwork(name: genre))
+              } label: {
+                Label(genre, image: "Genres/" + genre)
+              }
+            }
+          } label: {
+            Image(systemName: "plus")
+              .font(.body.weight(.semibold))
+              .frame(width: 34, height: 34)
+              .background(Color.black.opacity(0.06), in: Circle())
+          }
+          .accessibilityLabel("Add sticker")
+
+          Button {
+            withAnimation(toggleAnimation) { controlsOpen = false }
+          } label: {
+            Image(systemName: "xmark")
+              .font(.body.weight(.semibold))
+              .frame(width: 34, height: 34)
+              .background(Color.black.opacity(0.06), in: Circle())
+          }
+          .accessibilityLabel("Close controls")
+        }
+
+        Divider()
+
+        Controls(
+          f: $finish,
+          manual: $manual,
+          tab: $tab,
+          available: motion.available && !reduced,
+          onResetBoard: { loadDefaults() }
+        )
+      }
+      .padding(16)
+      .frame(width: min(size.width - 32, 360), height: min(size.height * 0.56, 420))
+      .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 28, style: .continuous))
+      .overlay(
+        RoundedRectangle(cornerRadius: 28, style: .continuous)
+          .strokeBorder(Color.black.opacity(0.06), lineWidth: 1)
+      )
+      .shadow(color: .black.opacity(0.14), radius: 22, y: 10)
+      .matchedGeometryEffect(id: "fabContainer", in: fabNamespace)
+    } else {
+      Button {
+        withAnimation(toggleAnimation) { controlsOpen = true }
+      } label: {
+        Image(systemName: "slider.horizontal.3")
+          .font(.title3.weight(.semibold))
+          .frame(width: 56, height: 56)
+          .background(.regularMaterial, in: Circle())
+          .overlay(Circle().strokeBorder(Color.black.opacity(0.06), lineWidth: 1))
+          .shadow(color: .black.opacity(0.12), radius: 14, y: 6)
+      }
+      .accessibilityLabel("Open sticker controls")
+      .matchedGeometryEffect(id: "fabContainer", in: fabNamespace)
+    }
   }
 }
 
 #if DEBUG
   #Preview("Sticker playground") {
-    Bench(initialArtwork: Bench.previewArtwork)
+    Bench()
   }
 
   #Preview("Butterfly") {

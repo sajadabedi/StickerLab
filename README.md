@@ -1,6 +1,6 @@
-# StickerLab
+# 🪩 StickerLab
 
-An interactive holographic sticker playground built in Swift, SwiftUI and Metal. It explores how a physical foil sticker should feel on glass, from subtle tilt reflections to peeling from any corner and sticking it back down.
+An interactive holographic sticker playground built in Swift, SwiftUI and Metal. Drop in, peel a sticker from any corner, tilt it in the light, and stick it somewhere new.
 
 <table>
   <tr>
@@ -11,33 +11,23 @@ An interactive holographic sticker playground built in Swift, SwiftUI and Metal.
   </tr>
 </table>
 
-## The experience
+## ✨ The experience
 
-**Tilt**
-Drag across the sticker or tilt your device to shift the holographic sheen and sparkle. On motion-capable devices, the neutral pose resets after two quiet seconds so reflections stay centred in your hand. In Simulator, use the Motion tab for manual pitch and roll. Reduce Motion turns sensor tracking off.
+- **Play straight away** with a few stickers already laid out on a clean light grey canvas.
+- **Peel and stick** from any corner. Let go halfway to spring back, or pull it loose to move and stick it anywhere.
+- **Tilt for sheen** by dragging or moving your device to catch the holographic foil and sparkle.
+- **Tucked-away tools** live inside a floating action button in the bottom corner that expands when you want to tune the foil, cut, motion or add your own text, emoji, PNG or SVG.
 
-**Peel and stick**
-Switch to Peel and pull from any corner towards the opposite corner. On smaller screens the controls move out of the way. Let go halfway and the corner springs back flat. Faint dots trace only the edge you are lifting. Pull it all the way loose to see the full dotted outline, then drag it anywhere and drop it down, or tap Stick here.
+## 🛠️ Built in Swift
 
-**Finish and cut**
-Tune the foil sheen, sparkle, gloss, grain and gradient angle in Foil. Adjust the white die-cut margin and drop shadow in Cut. Use the ellipsis menu to reset everything or copy a Swift snapshot of the current finish.
+Standalone Swift 6 app with zero third-party dependencies.
 
-**Custom artwork**
-Pick one of the built-in genre icons or the butterfly emoji at the top left. Tap `+` to enter your own text or emoji, or import a transparent PNG or standalone SVG from Files. Everything stays session-only.
+- **SwiftUI** for layout, gestures, spring physics and live Xcode Previews.
+- **Metal** (`App/Laminate.metal`) for the die-cut edge, spectral foil, sparkle pass and curled back.
+- **CoreMotion** (`App/Motion.swift`) for live tilt, throttling at rest and stopping when inactive.
 
-## Built in Swift
-
-StickerLab is a standalone Swift 6 app with no third-party dependencies.
-
-- **SwiftUI** drives the layout, gestures, spring physics and live Xcode Previews.
-- **Metal** (`App/Laminate.metal`) handles the die-cut edge, spectral gradient, white sparkle pass and curled paper back in a single stitchable shader.
-- **CoreMotion** (`App/Motion.swift`) tracks tilt, drops to 8 Hz at rest and stops when inactive. No perpetual redraw timer runs.
-- **Texture atlas** (`App/Artwork.swift`) prepares a 1024 px atlas from any transparent `CGImage` paired with `App/Foil.png`. The white cut follows alpha, including internal holes.
-
-## Running it
+## 🚀 Running it
 
 1. Open `StickerLab.xcodeproj` in Xcode.
-2. Select the `StickerLab` scheme and run on an iPhone or iPad simulator (iOS 26 or later).
-3. You can also try it directly in Xcode Canvas. Open `App/Lab.swift` or `App/Sticker.swift`, choose **Editor > Canvas**, and switch to Live mode.
-
-XcodeGen (`project.yml`) is only needed if you want to regenerate the project file.
+2. Pick the `StickerLab` scheme and run on an iPhone or iPad simulator (iOS 26+).
+3. Or open `App/Lab.swift` in **Editor > Canvas** and switch to Live mode.

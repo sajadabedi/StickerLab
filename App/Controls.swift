@@ -64,11 +64,12 @@ struct Controls: View {
   @Binding var manual: SIMD2<Double>
   @Binding var tab: ControlTab
   let available: Bool
+  var onResetBoard: (() -> Void)? = nil
   var exportFormats: [any SnapshotExportFormat] = Snapshot.defaultFormats
   @State private var export = ""
   var body: some View {
     VStack(spacing: 10) {
-      HStack {
+      HStack(spacing: 8) {
         Picker("Controls", selection: $tab) {
           ForEach(ControlTab.allCases) { tab in
             Text(tab.rawValue).tag(tab)
@@ -79,6 +80,12 @@ struct Controls: View {
             f = Finish()
             manual = .zero
           }
+          if let onResetBoard {
+            Button("Reset stickers", systemImage: "sparkles.rectangle.stack") {
+              onResetBoard()
+            }
+          }
+          Divider()
           ForEach(exportFormats, id: \.title) { format in
             Button("Copy " + format.title) {
               export = Snapshot(finish: f, previewOnlyRollPitch: [manual.x, manual.y]).export(
@@ -87,7 +94,7 @@ struct Controls: View {
             }
           }
         } label: {
-          Image(systemName: "ellipsis.circle").font(.title2).frame(width: 40, height: 44)
+          Image(systemName: "ellipsis.circle").font(.title3).frame(width: 34, height: 34)
         }
         .accessibilityLabel("Reset or export")
       }
@@ -113,13 +120,12 @@ struct Controls: View {
             slider("Sensitivity", $f.sensitivity, 0...3, "×")
           }
         }.padding(.horizontal, 2)
-      }.id(tab).clipped().padding(.bottom, 12)
-    }.padding(.horizontal, 22).padding(.top, 10)
-      .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 30))
-      .sheet(isPresented: Binding(get: { !export.isEmpty }, set: { if !$0 { export = "" } })) {
-        ScrollView { Text(export).font(.caption.monospaced()).textSelection(.enabled).padding() }
-          .presentationDragIndicator(.visible)
-      }
+      }.id(tab).clipped()
+    }
+    .sheet(isPresented: Binding(get: { !export.isEmpty }, set: { if !$0 { export = "" } })) {
+      ScrollView { Text(export).font(.caption.monospaced()).textSelection(.enabled).padding() }
+        .presentationDragIndicator(.visible)
+    }
   }
   func slider(
     _ title: String, _ value: Binding<Double>, _ bounds: ClosedRange<Double> = 0...1,
